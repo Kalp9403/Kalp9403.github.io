@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research — Kalp Pandya</title>
+<meta name="description" content="Research projects of Kalp Pandya: neural-operator surrogates for plasma simulation (FNO, PINO), DL benchmarking for microwave–plasma interaction, and scientific knowledge discovery.">
+<meta property="og:title" content="Research — Kalp Pandya">
+<meta property="og:description" content="Research projects of Kalp Pandya: neural-operator surrogates for plasma simulation (FNO, PINO), DL benchmarking for microwave–plasma interaction, and scientific knowledge discovery.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3EKP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="mark">KP</span>Kalp Pandya</a>
+    <button class="menu-btn" aria-label="Toggle menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="research.html" aria-current="page">Research</a></li><li><a href="publications.html">Publications</a></li><li><a href="experience.html">Experience</a></li><li><a href="cv.html">CV</a></li><li><a href="contact.html">Contact</a></li></ul>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-head">
+  <div class="wrap">
+    <span class="eyebrow">Research</span>
+    <h1>Faster simulations, trustworthy surrogates, structured knowledge</h1>
+    <p class="lead">My research asks how machine learning can accelerate physics-based simulation while staying faithful to the underlying physics, and how scientific literature itself can be turned into structured, queryable knowledge. Plasma science is my main testbed.</p>
+    <div class="subnav">
+      <a class="pill" href="#sciml">Scientific Machine Learning</a>
+      <a class="pill" href="#dl-benchmark">1 &middot; DL benchmarking</a>
+      <a class="pill" href="#hpm-fno">2 &middot; FNO-hybrid HPM</a>
+      <a class="pill" href="#poisson-pino">3 &middot; PINO Poisson solver</a>
+      <a class="pill" href="#knowledge">Scientific Knowledge Discovery</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="sciml" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-title"><h2>Scientific Machine Learning</h2><span class="sub">Three connected studies, from benchmarking to physics-informed neural operators</span></div>
+
+    <article class="project reveal" id="dl-benchmark">
+      <div>
+        <span class="kicker">Project 1 &middot; Published 2025&ndash;2026</span>
+        <h3>Benchmarking deep-learning surrogates for microwave&ndash;plasma interaction</h3>
+        <p>As a summer research intern I worked on a hybrid physics&ndash;data framework for high-power microwave (HPM) breakdown, in which a deep-learning surrogate that predicts the cycle-averaged scattered electric field replaces the electromagnetic updates of a finite-difference time-domain (FDTD) solver.</p>
+        <p>I extended this into a systematic benchmark of four DL models &mdash; <strong>U-Net, variational autoencoder, Pixel-to-Pixel and a hybrid UNet&ndash;Vision Transformer</strong> &mdash; for 2D microwave&ndash;plasma interaction. A companion study compared MSE, Huber and a composite MSE&ndash;MAE&ndash;GDL loss. The models achieve roughly a <strong>1000&times; speedup over FDTD</strong>, the hybrid UNet-ViT is the most accurate, and the choice of loss function proved crucial to surrogate quality.</p>
+        <div class="metrics">
+          <div class="metric"><b>~1000&times;</b><span>speedup over FDTD</span></div>
+          <div class="metric"><b>0.9996</b><span>mean SSIM, UNet-ViT</span></div>
+          <div class="metric"><b>0.1002</b><span>median MSE, UNet-ViT with composite loss</span></div>
+        </div>
+        <p class="my-role"><b>My contribution:</b> data generation, data-leakage handling, model training and evaluation, and Principal Component Analysis of the learned representations.</p>
+        <div class="links"><a class="pill" href="https://doi.org/10.1063/5.0320578" target="_blank" rel="noopener">Physics of Plasmas &middot; DOI</a><a class="pill" href="https://pubs.aip.org/aip/pop/article/33/5/053905/3392997" target="_blank" rel="noopener">AIP page</a><a class="pill" href="https://doi.org/10.1109/MAPCON65020.2025.11426690" target="_blank" rel="noopener">IEEE MAPCON &middot; DOI</a><a class="pill" href="https://ieeexplore.ieee.org/abstract/document/11426690" target="_blank" rel="noopener">IEEE Xplore</a></div>
+      </div>
+      <div class="p-media">
+        <figure class="fig"><img src="assets/img/figs/pop_fig13.jpg" alt="Comparison of FDTD and four deep-learning surrogates for scattered electric field" loading="lazy" class="zoom" data-full="assets/img/figs/pop_fig13.jpg" data-caption="&lt;strong&gt;Physics of Plasmas, Fig. 13.&lt;/strong&gt; Input plasma density (top) and the scattered field E&lt;sub&gt;RMS&lt;/sub&gt; from FDTD versus the four DL surrogates, for four plasma-evolution samples. Reproduced under CC BY 4.0 from Mandikal et al., Phys. Plasmas 33, 053905 (2026)."><figcaption><strong>Physics of Plasmas, Fig. 13.</strong> Input plasma density (top) and the scattered field E<sub>RMS</sub> from FDTD versus the four DL surrogates, for four plasma-evolution samples. Reproduced under CC BY 4.0 from Mandikal et al., Phys. Plasmas 33, 053905 (2026).</figcaption></figure>
+        
+      </div>
+    </article>
+
+    <article class="project flip reveal" id="hpm-fno">
+      <div>
+        <span class="kicker">Project 2 &middot; 2024&ndash;2025 &middot; Published, first author</span>
+        <h3>Physics-guided Fourier Neural Operator for HPM breakdown</h3>
+        <p>The benchmark exposed a key limitation: a hybrid framework needs substantially higher, <em>near-deterministic</em> accuracy at every iteration, or errors accumulate over successive steps. The best DL surrogate deviated near field peaks and edges, and those small discontinuities violated physical laws in the differential-equation-based plasma solver.</p>
+        <p>Guided by the neural-operator literature, I used a <strong>Fourier Neural Operator</strong> to replace the FDTD electromagnetic update inside the coupled EM&ndash;plasma fluid model, while a physics-based C solver keeps handling diffusion&ndash;ionization dynamics. The FNO runs in Python and is coupled through a controller, so legacy solvers are reused with minimal overhead. On every unseen test simulation the hybrid model reproduces plasma profiles and temporal evolution with near-perfect overlap with the full-physics solver.</p>
+        <div class="metrics">
+          <div class="metric"><b>~60&times;</b><span>end-to-end speedup; multi-day runs cut to under an hour</span></div>
+          <div class="metric"><b>0.9999</b><span>structural similarity (SSIM) of predicted fields</span></div>
+          <div class="metric"><b>512&times;256</b><span>training grid from high-fidelity FDTD&ndash;plasma data</span></div>
+        </div>
+        <p class="my-role"><b>My contribution:</b> data curation, the hybrid Python&ndash;C interface, model training, physics-preserving evaluation and manuscript preparation. <b>Key lesson:</b> evaluate SciML models against physical laws, not only average data-driven metrics.</p>
+        <div class="links"><a class="pill" href="https://doi.org/10.1016/j.engappai.2026.113889" target="_blank" rel="noopener">EAAI &middot; DOI</a><a class="pill" href="https://www.sciencedirect.com/science/article/abs/pii/S0952197626001703" target="_blank" rel="noopener">ScienceDirect</a><a class="pill pdf" href="assets/docs/posters/ETSIF2026_FNO_HPM_poster.pdf">ETSIF-2026 poster (PDF)</a><a class="pill" href="https://meetings-archive.aps.org/gec/2025/dt4/54/" target="_blank" rel="noopener">78th GEC abstract</a><a class="pill" href="https://scixplorer.org/abs/2024APS..GECFF1002P" target="_blank" rel="noopener">77th GEC abstract</a></div>
+      </div>
+      <div class="p-media">
+        <figure class="fig"><img src="assets/img/figs/etsif_results.jpg" alt="FDTD versus FNO-hybrid simulation results from the ETSIF poster" loading="lazy" class="zoom" data-full="assets/img/figs/etsif_results.jpg" data-caption="&lt;strong&gt;ETSIF-2026 poster &amp;mdash; results.&lt;/strong&gt; Plasma density and scattered-field evolution from the FDTD-based fluid model and the FNO-hybrid model, with streamer length, velocity and tip-field histories."><figcaption><strong>ETSIF-2026 poster &mdash; results.</strong> Plasma density and scattered-field evolution from the FDTD-based fluid model and the FNO-hybrid model, with streamer length, velocity and tip-field histories.</figcaption></figure>
+        <figure class="fig poster-thumb"><img class="zoom" src="assets/img/posters/etsif26_fno_hpm.jpg" data-full="assets/img/posters/etsif26_fno_hpm.jpg" data-caption="ETSIF-2026 poster: Physics-Informed Surrogate Simulator for Engineering Applications Using Fourier Neural Operators" alt="ETSIF-2026 poster on FNO-based surrogate simulation" loading="lazy"><figcaption><span class="tag award">Best Poster Award</span><strong>ETSIF-2026 poster.</strong> Click to enlarge; hybrid runs take 17&ndash;37 min versus roughly 17&ndash;36 h for FDTD (57&ndash;63&times; speedup).</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="project reveal" id="poisson-pino">
+      <div>
+        <span class="kicker">Project 3 &middot; 2025&ndash;present &middot; Ongoing</span>
+        <h3>Physics-informed neural operators for the Poisson solver in PIC simulations</h3>
+        <p>Extending these surrogate studies to the Poisson-equation electrostatic field solver of <strong>particle-in-cell (PIC)</strong> simulations, I spent the past year benchmarking PINO against CNN-based surrogates for accuracy, physical consistency, cross-resolution generalization and computational efficiency.</p>
+        <p><strong>Non-dimensionalization</strong> lets one model generalize across materials and domain sizes and enables training on cheap <em>synthetic</em> data instead of expensive simulation data. U-Net surrogates matched FNO at the training resolution but failed completely at higher resolutions, whereas adding a <strong>physics-informed loss</strong> (PDE residual plus Dirichlet-boundary penalty) improved generalization. Current work tests whether a PINO trained on synthetic data can be integrated into real PIC simulations, gaining efficiency while keeping physical consistency.</p>
+        <div class="metrics">
+          <div class="metric"><b>0.0085</b><span>relative L<sub>2</sub> error, potential (hybrid-loss FNO, 64&times;64)</span></div>
+          <div class="metric"><b>0.0179</b><span>relative L<sub>2</sub> error, electric field</span></div>
+          <div class="metric"><b>~14&times;</b><span>speedup over a sparse direct solver at 2048&times;2048 (32&times; training resolution)</span></div>
+        </div>
+        <p class="my-role"><b>My contribution:</b> the non-dimensionalization concept, the physics-informed loss integrating the Poisson equation, and training and evaluation of the FNO and U-Net models.</p>
+        <div class="links"><a class="pill" href="https://schedule.aps.org/dppgec/2026/events/GEC-T4H/61" target="_blank" rel="noopener">79th GEC abstract</a><a class="pill pdf" href="assets/docs/posters/GEC2026_Poisson_PINO_poster.pdf">Poster (PDF)</a><a class="pill" href="https://sites.google.com/view/icmaa-2026/home" target="_blank" rel="noopener">ICMAA-2026</a><a class="pill" href="https://www.bits-pilani.ac.in/goa/ascml2026/" target="_blank" rel="noopener">ASCML-2026</a><a class="pill" href="https://hpcfusion.bsc.es/2027/" target="_blank" rel="noopener">Fusion HPC 2027</a></div>
+      </div>
+      <div class="p-media">
+        <figure class="fig"><img src="assets/img/figs/poisson_runtime.jpg" alt="Poisson solver runtime versus grid resolution" loading="lazy" class="zoom" data-full="assets/img/figs/poisson_runtime.jpg" data-caption="&lt;strong&gt;79th GEC poster &amp;mdash; runtime scaling.&lt;/strong&gt; Numerical Poisson solver versus ML solver from 64&amp;times;64 to 2048&amp;times;2048; the ML solver reaches 13.96&amp;times; at the largest grid."><figcaption><strong>79th GEC poster &mdash; runtime scaling.</strong> Numerical Poisson solver versus ML solver from 64&times;64 to 2048&times;2048; the ML solver reaches 13.96&times; at the largest grid.</figcaption></figure>
+        <figure class="fig"><img src="assets/img/figs/poisson_results.jpg" alt="Cross-resolution results and test metrics for PINO and U-Net" loading="lazy" class="zoom" data-full="assets/img/figs/poisson_results.jpg" data-caption="&lt;strong&gt;79th GEC poster &amp;mdash; results.&lt;/strong&gt; Cross-resolution error growth (left) and 64&amp;times;64 test metrics with predicted potentials and residuals at 64, 128 and 256 (right)."><figcaption><strong>79th GEC poster &mdash; results.</strong> Cross-resolution error growth (left) and 64&times;64 test metrics with predicted potentials and residuals at 64, 128 and 256 (right).</figcaption></figure>
+        <figure class="fig"><img src="assets/img/posters/gec26_poisson_pino.jpg" alt="79th GEC poster on PINO Poisson solver" loading="lazy" class="zoom" data-full="assets/img/posters/gec26_poisson_pino.jpg" data-caption="&lt;strong&gt;Full poster&lt;/strong&gt; &amp;mdash; 79th Gaseous Electronics Conference, Chicago (click to enlarge)."><figcaption><strong>Full poster</strong> &mdash; 79th Gaseous Electronics Conference, Chicago (click to enlarge).</figcaption></figure>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section alt" id="knowledge">
+  <div class="wrap">
+    <div class="sec-title"><h2>Scientific Knowledge Discovery</h2><span class="sub">With Dr. Markus M. Becker&rsquo;s team at INP Greifswald, Germany</span></div>
+    <p style="max-width:820px">Computational plasma models rely on collision, transport and reaction data that are scattered across fragmented literature with nested, context-dependent terminology. I develop NLP and knowledge-graph tooling to make this knowledge structured, reusable and traceable &mdash; with human experts in the loop.</p>
+    <div class="kd-grid reveal" style="margin-top:26px">
+      <div class="kd-card"><div class="thumb"><img class="zoom" src="assets/img/posters/gec26_fair_dataset.jpg" data-full="assets/img/posters/gec26_fair_dataset.jpg" data-caption="79th GEC poster: A FAIR-Compliant Dataset of Low-Temperature Plasma Literature" alt="Poster: FAIR-compliant dataset of low-temperature plasma literature" loading="lazy"></div>
+        <div class="body"><h4>A FAIR-compliant dataset of low-temperature plasma literature</h4><p>About 23,000 publications (2000&ndash;2025) from ~25 key journals, retrieved via Crossref and filtered with expert-guided LLM prompting: few-shot prompting reached 97% accuracy versus 88% zero-shot. Released with persistent identifiers, standard metadata and a CC BY 4.0 licence.</p><div class="links"><a class="pill" href="https://schedule.aps.org/dppgec/2026/events/GEC-W5H/48" target="_blank" rel="noopener">79th GEC abstract</a><a class="pill pdf" href="assets/docs/posters/GEC2026_FAIR_Dataset_poster.pdf">Poster (PDF)</a><a class="pill" href="https://www.kaggle.com/datasets/kalppandya/ltp-green-plasma-scientific-abstracts" target="_blank" rel="noopener">Kaggle dataset</a></div></div></div>
+      <div class="kd-card"><div class="thumb"><img class="zoom" src="assets/img/posters/gec26_plasma_sustainability.jpg" data-full="assets/img/posters/gec26_plasma_sustainability.jpg" data-caption="79th GEC poster: Data-Driven Knowledge Discovery in Plasma Technologies for Sustainability Research" alt="Poster: data-driven knowledge discovery for plasma sustainability research" loading="lazy"></div>
+        <div class="body"><h4>Mapping emerging plasma applications for sustainability</h4><p>NLP workflows that identify green plasma applications and research trends: publication growth to about 800 papers in 2025, and co-word analysis through an ontology of applications, sources, targets and outcomes (CO<sub>2</sub>-related research rises from 6.8% to 16.4%).</p><div class="links"><a class="pill" href="https://schedule.aps.org/dppgec/2026/events/GEC-W5H/56" target="_blank" rel="noopener">79th GEC abstract</a><a class="pill pdf" href="assets/docs/posters/GEC2026_Plasma_Sustainability_poster.pdf">Poster (PDF)</a><a class="pill" href="https://meetings-archive.aps.org/gec/2025/dw5/60/" target="_blank" rel="noopener">78th GEC poster</a></div></div></div>
+      <div class="kd-card"><div class="thumb"><img class="zoom" src="assets/img/posters/gec26_nner_kg.jpg" data-full="assets/img/posters/gec26_nner_kg.jpg" data-caption="79th GEC poster: Nested NER assisted knowledge graph construction for low-temperature plasma literature" alt="Poster: nested NER and knowledge graph construction for plasma literature" loading="lazy"></div>
+        <div class="body"><h4>Nested NER, relation extraction and knowledge graphs</h4><p>A SciBERT-CRF nested-NER pipeline (16 entity types) plus context-grounded LLM relation extraction feed a provenance-aware Neo4j knowledge graph with DOI traceability, queryable with Cypher. Built with an in-house graph visualiser and a graph-assisted RAG platform.</p><div class="links"><a class="pill" href="https://schedule.aps.org/dppgec/2026/events/GEC-W5H/47" target="_blank" rel="noopener">79th GEC abstract</a><a class="pill" href="https://schedule.aps.org/dppgec/2026/events/GEC-R1E/2" target="_blank" rel="noopener">KG-RAG talk</a><a class="pill pdf" href="assets/docs/posters/GEC2026_NNER_KG_poster.pdf">Poster (PDF)</a></div></div></div>
+      <div class="kd-card"><div class="thumb"><img class="zoom" src="assets/img/posters/gec26_fusion_ontology.jpg" data-full="assets/img/posters/gec26_fusion_ontology.jpg" data-caption="79th GEC poster: Ontology-Guided Knowledge Graphs for Knowledge Discovery in the Nuclear Fusion Ecosystem" alt="Poster: ontology-guided knowledge graphs for nuclear fusion" loading="lazy"></div>
+        <div class="body"><h4>Ontology-guided knowledge graphs for nuclear fusion</h4><p>A six-class ontology and LLM extraction pipeline turn blogs, articles and news into a fusion-ecosystem knowledge graph of devices, techniques, materials, metrics and investment, with expert validation and GenRES evaluation.</p><div class="links"><a class="pill" href="https://schedule.aps.org/dppgec/2026/events/GEC-T4H/20" target="_blank" rel="noopener">79th GEC abstract</a><a class="pill pdf" href="assets/docs/posters/GEC2026_Fusion_Ontology_poster.pdf">Poster (PDF)</a></div></div></div>
+      <div class="kd-card textonly"><div class="body"><span class="tag rev">Under review</span><h4>Open research infrastructures: full-text scientometrics of LXCat</h4><p>As first author I developed full-text NLP tracing of solver usage across ~400 LXCat-citing articles, to assess the scientific impact of an open-access plasma-data platform.</p><div class="links"><a class="pill" href="https://arxiv.org/abs/2602.07664" target="_blank" rel="noopener">arXiv:2602.07664</a><a class="pill" href="https://meetings-archive.aps.org/gec/2025/dt4/1/" target="_blank" rel="noopener">78th GEC abstract</a></div></div></div>
+      <div class="kd-card textonly"><div class="body"><span class="tag rev">Under review</span><h4>Human&ndash;AI framework for claim-centric knowledge discovery</h4><p>An interpretable, weak-supervision approach to extracting numerical and qualitative scientific claims, supported by expert validation and released as a reusable claims dataset.</p><div class="links"><a class="pill" href="https://meetings-archive.aps.org/gec/2025/ft3/9/" target="_blank" rel="noopener">78th GEC talk</a><a class="pill" href="https://www.kaggle.com/datasets/kalppandya/structured-claim-dataset-for-ltpre" target="_blank" rel="noopener">Claims dataset</a></div></div></div>
+    </div>
+
+    <div class="sec-title" style="margin-top:50px"><h2>Open datasets &amp; tools</h2><span class="sub">Reusable resources released with this work</span></div>
+    <div class="tool-row reveal">
+      <div class="tool"><h4>LTP Green Plasma Scientific Abstracts</h4><p>Curated abstracts of plasma literature on green and sustainable applications.</p><a class="pill" href="https://www.kaggle.com/datasets/kalppandya/ltp-green-plasma-scientific-abstracts" target="_blank" rel="noopener">Kaggle &rarr;</a></div>
+      <div class="tool"><h4>LTP Green Plasma Scientific Claims</h4><p>Structured, annotated numerical and qualitative scientific claims.</p><a class="pill" href="https://www.kaggle.com/datasets/kalppandya/structured-claim-dataset-for-ltpre" target="_blank" rel="noopener">Kaggle &rarr;</a></div>
+      <div class="tool"><h4>Knowledge Graph Visualiser &amp; Annotation Platform</h4><p>Human&ndash;AI research tools for expert validation of extracted entities and relations.</p><div class="links" style="margin-top:0"><a class="pill" href="https://knowledge-graph-visualiser.vercel.app/" target="_blank" rel="noopener">Visualiser</a><a class="pill" href="https://annotation-platform-phi.vercel.app/" target="_blank" rel="noopener">Annotation platform</a></div></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div>&copy; 2026 Kalp Pandya &middot; Smart Energy Learning Center, Dhirubhai Ambani University, Gandhinagar, India</div>
+    <div class="fl"><a href="mailto:kalppandya94@gmail.com">Email</a><a href="https://scholar.google.com/citations?user=qymt01UAAAAJ&hl=en&oi=ao" target="_blank" rel="noopener">Google Scholar</a><a href="https://www.linkedin.com/in/kalp-pandya-5016bb200/" target="_blank" rel="noopener">LinkedIn</a><a href="assets/docs/Kalp_Pandya_CV.pdf">CV (PDF)</a></div>
+  </div>
+</footer>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
